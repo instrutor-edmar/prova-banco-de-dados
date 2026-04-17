@@ -1,0 +1,22 @@
+Questão 1:
+-- SELECT house, COUNT(*) FROM harry_potter WHERE blood_status = 'Muggle-born', 'Half-blood', 'Muggle-born or Half-blood' GROUP BY house ORDER BY total DESC LIMIT 4
+Questão 2:
+-- SELECT house, COUNT(*) FROM harry_potter WHERE blood_status = 'Pure-blood' AND house IS NOT NULL AND blood_status IS NOT NULL GROUP BY house ORDER BY COUNT(*) asc limit 1
+Questão 3:
+-- select count(*) from harry_potter where name like '%Weasley' 
+Questão 4:
+-- select count(*) from harry_potter where name like '%Weasley%' AND hair_colour <> 'Red'
+Questão 5:
+-- select patronus, count(*) from harry_potter where patronus <> 'Non-corporeal' and patronus <> 'Unknown' and patronus <> 'None' group by patronus order by count(*) desc limit 3
+Questão 6:
+-- select name, species from harry_potter where species <> 'Ghost' and (name like '%Gryffindor' or name like '%Ravenclaw' or name like '%Hufflepuff' or name like '%Slytherin') 
+Questão 7:
+-- select name, house from harry_potter where house <> 'Slytherin' and loyalty like '%Lord Voldemort%' and house is not null
+Questão 8:
+-- select name from harry_potter where gender like 'Male' and birth like '%July, 1980%'
+Questão 9:
+-- select name from harry_potter where gender like 'Female' and birth like '%September,%' and house is not null and loyalty is not null and death is null and patronus<> 'Unknown' and patronus <> 'Non-corporeal' 
+Questão 10: 
+SELECT skills FROM (SELECT unnest(string_to_array(skills, ' | ')) AS skills from harry_potter) WHERE skills IN ('Seeker', 'Beater', 'Chaser', 'Keeper') group by skills
+Questão EXTRA:
+-- SELECT skills, count(*) FROM (SELECT unnest(string_to_array(skills, ' | ')) AS skills from harry_potter) WHERE skills IN ('Seeker', 'Beater', 'Chaser', 'Keeper') group by skills order by count(*)
